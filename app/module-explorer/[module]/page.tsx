@@ -14,10 +14,8 @@ import { KatexRenderer } from '@/components/ui/KatexRenderer';
 import { FlagButton } from '@/components/ui/FlagButton';
 import { FormulaSheetBadge, ModuleBadge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
-import { activeRecallPrompts } from '@/data/activeRecallPrompts';
-import { ActiveRecallTopicCard } from '@/components/modules/ActiveRecallTopicCard';
-import { ActiveRecallFormulaCard } from '@/components/modules/ActiveRecallFormulaCard';
-import { ActiveRecallLearningBanner } from '@/components/modules/ActiveRecallLearningBanner';
+import { problemPlaybook } from '@/data/problemPlaybook';
+import { ProblemApproachCard } from '@/components/modules/ProblemApproachCard';
 import { ModuleActiveRecallCheckpoint } from '@/components/modules/ModuleActiveRecallCheckpoint';
 import type { FormulaItem, ScenarioCard, WalkthroughProblem, ClozeExercise, DerivationProof } from '@/types';
 
@@ -50,6 +48,7 @@ export default function ModuleDetailPage() {
   const moduleScenarios: ScenarioCard[] = scenarios.filter((s) => s.module === moduleNum);
   const moduleWalkthroughs: WalkthroughProblem[] = walkthroughs.filter((w) => w.module === moduleNum);
   const moduleCloze: ClozeExercise[] = clozeExercises.filter((c) => c.module === moduleNum);
+  const modulePlaybook = problemPlaybook[moduleNum] ?? [];
   const moduleProofs: DerivationProof[] = derivations.filter((d) => {
     if (moduleNum === 5) return [1, 2, 3, 4, 5, 6].includes(d.pattern);
     if (moduleNum === 2) return [7].includes(d.pattern);
@@ -170,64 +169,59 @@ export default function ModuleDetailPage() {
         </p>
       </div>
 
-      {/* Active Recall Protocol Scientific Banner */}
-      <ActiveRecallLearningBanner />
+      {/* STEP 1: Problem-Approach Playbook (How to Solve Exam Questions) */}
+      <section className="space-y-4">
+        <div className="border-b border-gray-800 pb-2">
+          <span className="text-xs font-bold uppercase tracking-widest text-indigo-400">Step 1</span>
+          <h2 className="text-xl font-bold text-white">How to Approach &amp; Solve Module {mod.number} Problems</h2>
+          <p className="text-gray-400 text-xs mt-1">
+            No theory fluff — see the <span className="text-amber-400 font-semibold">problem trigger words</span>, what <span className="text-indigo-400 font-semibold">every formula sheet variable means</span>, and the exact steps to write down.
+          </p>
+        </div>
 
-      {/* STEP 1: Study & Master Concepts Checklist */}
+        <div className="space-y-5">
+          {modulePlaybook.map((item) => (
+            <ProblemApproachCard key={item.id} item={item} />
+          ))}
+        </div>
+      </section>
+
+      {/* STEP 2: Progress Checklist */}
       <section className="space-y-4">
         <div className="flex items-center justify-between border-b border-gray-800 pb-2">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-indigo-400">Step 1</span>
-            <h2 className="text-xl font-bold text-white">Lecture Topics Checklist &amp; Active Retrieval</h2>
-            <p className="text-xs text-gray-400 mt-0.5">
-              Click <span className="text-indigo-400 font-semibold">&quot;Active Retrieval Drill&quot;</span> on any topic to test your knowledge with Elaborative Interrogation and Feynman simplifications.
-            </p>
+            <span className="text-xs font-bold uppercase tracking-widest text-indigo-400">Step 2</span>
+            <h2 className="text-xl font-bold text-white">Module {mod.number} Topics Checklist</h2>
           </div>
           <span className="text-xs text-gray-400 font-mono">
-            {checkedTopics.size} / {mod.topics?.length ?? 0} mastered
+            {checkedTopics.size} / {mod.topics?.length ?? 0} done
           </span>
         </div>
         <div className="rounded-xl border border-gray-800 bg-gray-900 divide-y divide-gray-800 shadow-sm overflow-hidden">
           {(mod.topics ?? []).map((topic, i) => {
             const done = checkedTopics.has(topic);
-            const prompt = (activeRecallPrompts[moduleNum] ?? []).find(
-              (p) => p.topicIndex === i || p.topicTitle.toLowerCase() === topic.toLowerCase()
-            );
             return (
-              <ActiveRecallTopicCard
+              <label
                 key={i}
-                topic={topic}
-                index={i}
-                isDone={done}
-                onToggle={() => toggleTopic(topic)}
-                prompt={prompt}
-              />
+                className={cn(
+                  'flex items-center gap-3 px-5 py-3 cursor-pointer transition-colors',
+                  done ? 'bg-emerald-950/30' : 'hover:bg-gray-800/60',
+                )}
+              >
+                <input
+                  type="checkbox"
+                  checked={done}
+                  onChange={() => toggleTopic(topic)}
+                  className="w-4 h-4 accent-emerald-500 rounded"
+                />
+                <span className={cn('text-sm', done ? 'line-through text-gray-500' : 'text-gray-200')}>
+                  {topic}
+                </span>
+                {done && <span className="ml-auto text-emerald-400 text-xs font-medium">✓ Done</span>}
+              </label>
             );
           })}
         </div>
-      </section>
-
-      {/* STEP 2: When-to-Apply Formula Guides */}
-      <section className="space-y-4">
-        <div className="border-b border-gray-800 pb-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-indigo-400">Step 2</span>
-          <h2 className="text-xl font-bold text-white">Decision Rules &amp; Active Formula Retrieval</h2>
-          <p className="text-gray-400 text-xs mt-1">
-            Formulas are provided on your printed sheet — these cards train you on <span className="text-amber-400 font-semibold">WHEN to apply</span> them and force you to retrieve conditions before revealing answers.
-          </p>
-        </div>
-
-        {moduleFormulas.length === 0 ? (
-          <div className="rounded-xl bg-gray-900 border border-gray-800 p-6 text-center text-gray-500 text-sm">
-            Basic foundational concepts in this module are covered in the flashcard deck.
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {moduleFormulas.map((formula) => (
-              <ActiveRecallFormulaCard key={formula.id} formula={formula} />
-            ))}
-          </div>
-        )}
       </section>
 
       {/* STEP 3: Integrated Interactive Tools (Scenario, Walkthrough, Cloze, Proofs) */}
