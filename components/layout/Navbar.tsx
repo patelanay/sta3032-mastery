@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/survival-guide', label: 'Plain-English Guide' },
   { href: '/module-explorer', label: 'Playbook & Modules' },
+  { href: '/question-bank', label: 'Question Bank' },
   { href: '/scenarios', label: 'Scenarios' },
   { href: '/walkthroughs', label: 'Walkthroughs' },
   { href: '/cloze', label: 'Cloze' },

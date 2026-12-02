@@ -12,7 +12,7 @@ export interface RoadmapStep {
   prerequisiteStepId?: string;
 }
 
-// Compressed 7-Day Extreme Cramming Schedule: Days 1-4 cover all material; Days 5-6 are full review; Day 7 is light polish.
+// Content Days 1-3 -> Predicted Question Bank (Last Module) Day 4 -> All Practice Exams Days 5-6 -> Light Polish Day 7
 export const ROADMAP_STEPS: RoadmapStep[] = [
   // ── DAY 1 (DEC 1): LINEAR REGRESSION — MAJORITY OF EXAM ──
   {
@@ -34,9 +34,9 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
     dayTitle: 'Day 1 (Dec 1) — Linear Regression Blitz (~3 hrs)',
     module: 5,
     kind: 'walkthrough',
-    title: '5-Stage Regression Walkthroughs',
+    title: 'Practice: 5-Stage Regression Walkthroughs',
     shortDesc: 'Practice writing out full multi-part SLR/MLR exam problems step by step.',
-    estimatedMinutes: 45,
+    estimatedMinutes: 60,
     href: '/walkthroughs',
     prerequisiteStepId: 'step-5-1',
   },
@@ -47,30 +47,17 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
     dayTitle: 'Day 1 (Dec 1) — Linear Regression Blitz (~3 hrs)',
     module: 5,
     kind: 'checkpoint-gate',
-    title: 'Module 5 Regression Check',
+    title: 'Practice: Module 5 Regression Check',
     shortDesc: 'Verify Partial F, CI vs PI, and F = t² under exam pressure.',
-    estimatedMinutes: 15,
+    estimatedMinutes: 30,
     href: '/module-explorer/5#checkpoint',
     prerequisiteStepId: 'step-5-2',
-  },
-  {
-    id: 'step-5-4',
-    stepNum: 4,
-    day: 1,
-    dayTitle: 'Day 1 (Dec 1) — Linear Regression Blitz (~3 hrs)',
-    module: 5,
-    kind: 'exam-milestone',
-    title: 'Practice Final 2 (Linear Regression Focus)',
-    shortDesc: 'Timed exam simulation focused heavily on SLR, MLR, ANOVA, and Partial F.',
-    estimatedMinutes: 60,
-    href: '/exam-simulator?exam=2',
-    prerequisiteStepId: 'step-5-3',
   },
 
   // ── DAY 2 (DEC 2): MOST RECENT (MOD 6) + HIGH-YIELD (MOD 4) ──
   {
     id: 'step-6-1',
-    stepNum: 5,
+    stepNum: 4,
     day: 2,
     dayTitle: 'Day 2 (Dec 2) — ANOVA & Two-Sample Cram (~3.5 hrs)',
     module: 6,
@@ -79,24 +66,24 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
     shortDesc: 'ANOVA tables, α/g Bonferroni, Tukey q√(MSE/n), unequal n, and RCBD (b−1)(t−1) df.',
     estimatedMinutes: 60,
     href: '/module-explorer/6',
-    prerequisiteStepId: 'step-5-4',
+    prerequisiteStepId: 'step-5-3',
   },
   {
     id: 'step-6-2',
-    stepNum: 6,
+    stepNum: 5,
     day: 2,
     dayTitle: 'Day 2 (Dec 2) — ANOVA & Two-Sample Cram (~3.5 hrs)',
     module: 6,
     kind: 'checkpoint-gate',
-    title: 'Module 6 ANOVA & Multiple Comparisons Check',
+    title: 'Practice: Module 6 ANOVA & Multiple Comparisons Check',
     shortDesc: 'Practice RCBD df, Tukey HSD threshold W, and reading R TukeyHSD() output.',
-    estimatedMinutes: 20,
+    estimatedMinutes: 25,
     href: '/module-explorer/6#checkpoint',
     prerequisiteStepId: 'step-6-1',
   },
   {
     id: 'step-4-1',
-    stepNum: 7,
+    stepNum: 6,
     day: 2,
     dayTitle: 'Day 2 (Dec 2) — ANOVA & Two-Sample Cram (~3.5 hrs)',
     module: 4,
@@ -109,22 +96,22 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
   },
   {
     id: 'step-4-2',
-    stepNum: 8,
+    stepNum: 7,
     day: 2,
     dayTitle: 'Day 2 (Dec 2) — ANOVA & Two-Sample Cram (~3.5 hrs)',
     module: 4,
     kind: 'scenario-drill',
-    title: 'Test Selection Drill (Welch vs Pooled vs Paired)',
+    title: 'Practice: Test Selection Drill (Welch vs Pooled vs Paired)',
     shortDesc: 'Read a problem paragraph and immediately pick the right test.',
     estimatedMinutes: 30,
     href: '/scenarios',
     prerequisiteStepId: 'step-4-1',
   },
 
-  // ── DAY 3 (DEC 3): FINISH ALL REMAINING MODULES (MOD 3, 2, 1) ──
+  // ── DAY 3 (DEC 3): FINISH REMAINING CONTENT (MOD 3, 2, 1) ──
   {
     id: 'step-3-1',
-    stepNum: 9,
+    stepNum: 8,
     day: 3,
     dayTitle: 'Day 3 (Dec 3) — Finish Remaining Content (~3 hrs)',
     module: 3,
@@ -137,7 +124,7 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
   },
   {
     id: 'step-2-1',
-    stepNum: 10,
+    stepNum: 9,
     day: 3,
     dayTitle: 'Day 3 (Dec 3) — Finish Remaining Content (~3 hrs)',
     module: 2,
@@ -150,7 +137,7 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
   },
   {
     id: 'step-1-1',
-    stepNum: 11,
+    stepNum: 10,
     day: 3,
     dayTitle: 'Day 3 (Dec 3) — Finish Remaining Content (~3 hrs)',
     module: 1,
@@ -162,62 +149,75 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
     prerequisiteStepId: 'step-2-1',
   },
 
-  // ── DAY 4 (DEC 4): FULL EXAM SIMULATION #1 ──
+  // ── DAY 4 (DEC 4): FINAL MODULE — PREDICTED EXAM QUESTION BANK ──
   {
-    id: 'step-6-3',
-    stepNum: 12,
+    id: 'step-qb-1',
+    stepNum: 11,
     day: 4,
-    dayTitle: 'Day 4 (Dec 4) — Full Practice Final 3 (~2.5 hrs)',
-    module: 6,
-    kind: 'exam-milestone',
-    title: 'Practice Final 3 (Full 120-Min Comprehensive Simulator)',
-    shortDesc: 'Full 120-minute exam covering Regression + RCBD + CRD/Tukey + Mixed Inference.',
-    estimatedMinutes: 120,
-    href: '/exam-simulator?exam=3',
+    dayTitle: 'Day 4 (Dec 4) — Final Module: Predicted Question Bank (~3 hrs)',
+    module: 5,
+    kind: 'checkpoint-gate',
+    title: 'Final Module: 20-Question Predicted Exam Bank',
+    shortDesc: 'From-scratch question bank modeled on Exam 1, 2, and 3 patterns. Finish this before Practice Finals!',
+    estimatedMinutes: 150,
+    href: '/question-bank',
     prerequisiteStepId: 'step-1-1',
   },
 
-  // ── DAY 5 (DEC 5): REVIEW DAY 1 — PRACTICE FINAL 1 + WEAK SPOTS ──
+  // ── DAY 5 (DEC 5): REVIEW DAY 1 — PRACTICE FINALS 2 & 3 ──
   {
-    id: 'step-3-4',
+    id: 'step-5-4',
+    stepNum: 12,
+    day: 5,
+    dayTitle: 'Day 5 (Dec 5) — Practice Exam Cram Day 1 (~3.5 hrs)',
+    module: 5,
+    kind: 'exam-milestone',
+    title: 'Practice Final 2 (Linear Regression Focus)',
+    shortDesc: 'Timed exam simulation focused heavily on SLR, MLR, ANOVA, and Partial F.',
+    estimatedMinutes: 90,
+    href: '/exam-simulator?exam=2',
+    prerequisiteStepId: 'step-qb-1',
+  },
+  {
+    id: 'step-6-3',
     stepNum: 13,
     day: 5,
-    dayTitle: 'Day 5 (Dec 5) — Dedicated Review Day 1 (~2.5 hrs)',
+    dayTitle: 'Day 5 (Dec 5) — Practice Exam Cram Day 1 (~3.5 hrs)',
+    module: 6,
+    kind: 'exam-milestone',
+    title: 'Practice Final 3 (Full Comprehensive Simulator)',
+    shortDesc: 'Full 120-minute exam covering Regression + RCBD + CRD/Tukey + Mixed Inference.',
+    estimatedMinutes: 120,
+    href: '/exam-simulator?exam=3',
+    prerequisiteStepId: 'step-5-4',
+  },
+
+  // ── DAY 6 (DEC 6): REVIEW DAY 2 — PRACTICE FINAL 1 + WEAK SPOTS + PRINT SHEET ──
+  {
+    id: 'step-3-4',
+    stepNum: 14,
+    day: 6,
+    dayTitle: 'Day 6 (Dec 6) — Practice Exam Cram Day 2 (~3 hrs)',
     module: 3,
     kind: 'exam-milestone',
-    title: 'Review: Practice Final 1 (Mixed Foundation Simulator)',
+    title: 'Practice Final 1 (Mixed Foundation Simulator)',
     shortDesc: 'Test yourself on mixed problems across all modules under timed conditions.',
     estimatedMinutes: 90,
     href: '/exam-simulator?exam=1',
     prerequisiteStepId: 'step-6-3',
   },
   {
-    id: 'step-rev-5',
-    stepNum: 14,
-    day: 5,
-    dayTitle: 'Day 5 (Dec 5) — Dedicated Review Day 1 (~2.5 hrs)',
-    module: 5,
-    kind: 'scenario-drill',
-    title: 'Review: Weak Spot Journal & Scenario Speed Drills',
-    shortDesc: 'Clear every missed question in your Weak Spot journal and drill Scenarios.',
-    estimatedMinutes: 45,
-    href: '/weak-spot',
-    prerequisiteStepId: 'step-3-4',
-  },
-
-  // ── DAY 6 (DEC 6): REVIEW DAY 2 — FINALIZE CHEAT SHEET & DRILL TRAPS ──
-  {
     id: 'step-rev-6',
     stepNum: 15,
     day: 6,
-    dayTitle: 'Day 6 (Dec 6) — Dedicated Review Day 2 (~2 hrs)',
+    dayTitle: 'Day 6 (Dec 6) — Practice Exam Cram Day 2 (~3 hrs)',
     module: 6,
     kind: 'checkpoint-gate',
-    title: 'Review: Finalize & Print Note Sheet + Plain-English Guide',
-    shortDesc: 'Print your double-sided Note Sheet with all missing formulas and review Plain-English Guide.',
+    title: 'Review: Clear Weak Spots & Print Note Sheet',
+    shortDesc: 'Clear every missed question in Weak Spot and print your double-sided Note Sheet.',
     estimatedMinutes: 60,
     href: '/note-sheet',
-    prerequisiteStepId: 'step-rev-5',
+    prerequisiteStepId: 'step-3-4',
   },
 
   // ── DAY 7 (DEC 7): LIGHT POLISH BEFORE EXAM DAY ──
