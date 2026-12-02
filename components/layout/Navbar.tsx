@@ -8,6 +8,7 @@ import { daysUntilExam } from '@/lib/utils';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
+  { href: '/survival-guide', label: 'Plain-English Guide' },
   { href: '/module-explorer', label: 'Playbook & Modules' },
   { href: '/scenarios', label: 'Scenarios' },
   { href: '/walkthroughs', label: 'Walkthroughs' },

@@ -56,6 +56,13 @@ const MODULE_META: {
 
 const FEATURES = [
   {
+    href: '/survival-guide',
+    icon: '📖',
+    title: 'Plain-English Formula Guide',
+    desc: 'Every formula, what every variable means in normal English, and how to use it.',
+    color: 'border-emerald-700 hover:border-emerald-500',
+  },
+  {
     href: '/module-explorer',
     icon: '🎯',
     title: 'Problem-Approach Playbook',
