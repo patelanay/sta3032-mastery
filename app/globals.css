@@ -5,12 +5,33 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
   body {
-    @apply bg-gray-950 text-gray-100 antialiased;
+    background-color: #0b0d12;
+    color: #f3f4f6;
+    @apply antialiased selection:bg-blue-500/30 selection:text-blue-200;
   }
   .katex {
-    font-size: 1.1em;
+    font-size: 1.06em;
   }
+}
+
+/* Soft Apple-inspired surface & hairline overrides for long study sessions */
+.bg-gray-950 {
+  background-color: #0b0d12 !important;
+}
+.bg-gray-900 {
+  background-color: #141720 !important;
+}
+.border-gray-800 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+.border-gray-700 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
 }
 
 @media print {

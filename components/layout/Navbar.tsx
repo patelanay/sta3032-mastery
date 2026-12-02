@@ -27,7 +27,7 @@ export default function Navbar() {
   const days = daysUntilExam();
 
   return (
-    <nav className="bg-gray-900 border-b border-gray-800 sticky top-0 z-40">
+    <nav className="bg-[#11131a]/80 backdrop-blur-xl border-b border-white/[0.08] sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
           {/* Logo */}
@@ -48,10 +48,10 @@ export default function Navbar() {
                   key={href}
                   href={href}
                   className={cn(
-                    'px-3 py-1.5 rounded-md text-sm font-medium transition-colors',
+                    'px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
                     active
-                      ? 'bg-primary-900/60 text-primary-300'
-                      : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800',
+                      ? 'bg-white/10 text-white shadow-sm'
+                      : 'text-gray-400 hover:text-gray-100 hover:bg-white/[0.05]',
                   )}
                 >
                   {label}
