@@ -246,11 +246,11 @@ export default function ModuleDetailPage() {
               </div>
               <h3 className="text-base font-bold text-white mb-1">Module {mod.number} SM-2 Flashcards</h3>
               <p className="text-xs text-gray-400 leading-relaxed">
-                Review scenario recognition, test selection, and LINE assumption cards specific to Module {mod.number}.
+                Review test selection, formulas, and problem-solving cards specific to Module {mod.number}.
               </p>
             </div>
             <Link
-              href={`/flashcards`}
+              href={`/flashcards?module=${mod.number}`}
               className="mt-4 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition-colors shadow-sm"
             >
               <span>⚡ Open Module {mod.number} Flashcards</span>
@@ -274,10 +274,10 @@ export default function ModuleDetailPage() {
               </p>
             </div>
             <Link
-              href={`/scenarios`}
+              href={moduleScenarios.length > 0 ? `/scenarios?module=${mod.number}` : '/scenarios'}
               className="mt-4 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition-colors shadow-sm"
             >
-              <span>🎯 Drill Scenarios</span>
+              <span>🎯 Drill Module {mod.number} Scenarios</span>
             </Link>
           </div>
 

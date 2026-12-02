@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { getAppState, updateFlashcardProgress, addMistake } from '@/lib/storage';
 import { calculateSM2 } from '@/lib/sm2';
 import { flashcards } from '@/data/flashcards';
@@ -28,8 +29,15 @@ function isDue(progress: FlashcardProgress | undefined): boolean {
   return false;
 }
 
-export default function FlashcardsPage() {
-  const [activeFilter, setActiveFilter] = useState<FilterTab>('All');
+function FlashcardsContent() {
+  const searchParams = useSearchParams();
+  const modParam = searchParams.get('module');
+  const initialFilter: FilterTab =
+    modParam && ['1', '2', '3', '4', '5', '6'].includes(modParam)
+      ? (modParam as FilterTab)
+      : 'All';
+
+  const [activeFilter, setActiveFilter] = useState<FilterTab>(initialFilter);
   const [cardProgress, setCardProgress] = useState<Record<string, FlashcardProgress>>({});
   const [dueQueue, setDueQueue] = useState<Flashcard[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -241,5 +249,13 @@ export default function FlashcardsPage() {
         </div>
       )}
     </main>
+  );
+}
+
+export default function FlashcardsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-950 p-6 text-gray-400">Loading flashcards...</div>}>
+      <FlashcardsContent />
+    </Suspense>
   );
 }

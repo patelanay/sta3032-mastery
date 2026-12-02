@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { scenarios } from '@/data/scenarios';
 import { getAppState, addMistake, saveScenarioResult } from '@/lib/storage';
 import { generateId, cn } from '@/lib/utils';
@@ -32,8 +33,12 @@ function buildOptions(scenario: ScenarioCard): string[] {
   return shuffleArray([scenario.correctTest, ...scenario.wrongOptions]);
 }
 
-export default function ScenariosPage() {
-  const [moduleFilter, setModuleFilter] = useState<ModuleFilter>('all');
+function ScenariosContent() {
+  const searchParams = useSearchParams();
+  const modParam = Number(searchParams.get('module'));
+  const initialMod: ModuleFilter = [2, 3, 4, 5, 6].includes(modParam) ? (modParam as ModuleFilter) : 'all';
+
+  const [moduleFilter, setModuleFilter] = useState<ModuleFilter>(initialMod);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -289,5 +294,13 @@ export default function ScenariosPage() {
         </div>
       )}
     </main>
+  );
+}
+
+export default function ScenariosPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-950 p-6 text-gray-400">Loading scenarios...</div>}>
+      <ScenariosContent />
+    </Suspense>
   );
 }
