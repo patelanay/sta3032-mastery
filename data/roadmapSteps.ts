@@ -35,7 +35,7 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
     title: '5-Stage Regression Walkthroughs',
     shortDesc: 'Practice writing out full multi-part SLR/MLR exam problems step by step.',
     estimatedMinutes: 45,
-    href: '/walkthroughs',
+    href: '/walkthroughs?module=5',
   },
   {
     id: 'd1-mod5-check',
@@ -99,7 +99,7 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
     title: 'Test Selection Drill (Welch vs Pooled vs Paired)',
     shortDesc: 'Read a problem paragraph and immediately pick the right test.',
     estimatedMinutes: 30,
-    href: '/scenarios',
+    href: '/scenarios?module=4',
   },
   {
     id: 'd3-mod3-playbook',

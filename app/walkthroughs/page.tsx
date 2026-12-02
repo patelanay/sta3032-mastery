@@ -1,13 +1,19 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getAppState } from '@/lib/storage';
 import { walkthroughs } from '@/data/walkthroughs';
 import { ModuleBadge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
 
-export default function WalkthroughsPage() {
+function WalkthroughsContent() {
+  const searchParams = useSearchParams();
+  const modParam = Number(searchParams.get('module'));
+  const [modFilter, setModFilter] = useState<number | 'all'>(
+    [1, 2, 3, 4, 5, 6].includes(modParam) ? modParam : 'all',
+  );
   const [progress, setProgress] = useState<Record<string, number>>({});
 
   useEffect(() => {
@@ -15,18 +21,32 @@ export default function WalkthroughsPage() {
     setProgress((state.walkthroughProgress as Record<string, number>) ?? {});
   }, []);
 
+  const displayed =
+    modFilter === 'all' ? walkthroughs : walkthroughs.filter((w) => w.module === modFilter);
+
   return (
     <main className="min-h-screen bg-gray-950 text-gray-100 p-6 max-w-5xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">🔍 Guided Walkthroughs</h1>
-        <p className="text-gray-400 text-lg">
-          8 fully-worked problems, broken into 5 progressive stages. Master the{' '}
-          <span className="text-indigo-400 font-semibold">decision process</span>, not just the answer.
-        </p>
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold text-white mb-2">🔍 Guided Walkthroughs</h1>
+          <p className="text-gray-400 text-lg">
+            {modFilter === 'all'
+              ? 'All fully-worked problems, broken into 5 progressive stages.'
+              : `Module ${modFilter} problems only — broken into 5 progressive stages.`}
+          </p>
+        </div>
+        {modFilter !== 'all' && (
+          <button
+            onClick={() => setModFilter('all')}
+            className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs text-gray-300 hover:text-white self-start"
+          >
+            Show All Modules
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {walkthroughs.map((w) => {
+        {displayed.map((w) => {
           const done = progress[w.id] ?? 0;
           const pct = Math.round((done / 5) * 100);
 
@@ -85,5 +105,13 @@ export default function WalkthroughsPage() {
         })}
       </div>
     </main>
+  );
+}
+
+export default function WalkthroughsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-950 p-6 text-gray-400">Loading walkthroughs...</div>}>
+      <WalkthroughsContent />
+    </Suspense>
   );
 }
