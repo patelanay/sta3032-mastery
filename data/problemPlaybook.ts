@@ -18,6 +18,17 @@ export interface ProblemArchetype {
     solutionSteps: string[];
     finalAnswer: string;
   };
+  weDo?: {
+    prompt: string;
+    givenSteps: string[];
+    blankLabel: string;
+    answer: string;
+  };
+  youDo?: {
+    prompt: string;
+    solutionSteps: string[];
+    finalAnswer: string;
+  };
 }
 
 export const problemPlaybook: Record<number, ProblemArchetype[]> = {
