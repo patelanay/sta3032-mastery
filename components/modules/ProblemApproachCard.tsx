@@ -92,6 +92,14 @@ export function ProblemApproachCard({ item }: { item: ProblemArchetype }) {
               </div>
             )}
 
+            {/* Formula Sheet Navigation */}
+            {item.sheetLocation && (
+              <div className="rounded-xl bg-emerald-950/25 border border-emerald-800/40 px-3.5 py-2.5 text-xs text-emerald-200 flex items-center gap-2">
+                <span className="font-bold text-emerald-400 shrink-0">📍 Formula Sheet:</span>
+                <span>{item.sheetLocation}</span>
+              </div>
+            )}
+
             {/* Trigger Words */}
             <div className="rounded-xl bg-amber-950/30 border border-amber-800/50 p-3.5">
               <p className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">

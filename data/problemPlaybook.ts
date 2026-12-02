@@ -10,6 +10,7 @@ export interface ProblemArchetype {
   title: string;
   plainEnglishConcept?: string;
   examTip?: string;
+  sheetLocation?: string;
   triggerWords: string[]; // "If the problem says..."
   formulaLatex: string;
   onExam3Sheet: boolean;
@@ -45,7 +46,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
         '"Q1, Q3, or 25th/75th percentile"',
       ],
       formulaLatex: '\\text{IQR} = Q_3 - Q_1, \\quad \\text{Fences} = [Q_1 - 1.5(\\text{IQR}), \\; Q_3 + 1.5(\\text{IQR})]',
-      onExam3Sheet: false,
+      onExam3Sheet: true,
+      sheetLocation: 'Page 1 → Exam 1 → Top Left: Sample Statistics (IQR & 1.5 IQR rule)',
       variables: [
         { symbol: 'Q₁', meaning: '25th percentile', howToFind: 'Sort data ascending. L = 0.25n. If non-integer round UP; if integer average L and L+1.' },
         { symbol: 'Q₃', meaning: '75th percentile', howToFind: 'Same rule with L = 0.75n.' },
@@ -76,7 +78,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
         '"Which measure of center/spread for skewed data?"',
       ],
       formulaLatex: 's^2 = \\frac{\\sum x_i^2 - \\frac{(\\sum x_i)^2}{n}}{n - 1}',
-      onExam3Sheet: false,
+      onExam3Sheet: true,
+      sheetLocation: 'Page 1 → Exam 1 → Top Left: Sample Statistics (Sample variance s²)',
       variables: [
         { symbol: 'n', meaning: 'Sample size', howToFind: 'Count how many observations are in the sample.' },
         { symbol: '∑xᵢ', meaning: 'Sum of all observations', howToFind: 'Add all x values (or read from summary).' },
@@ -108,7 +111,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
         '"Machine A/B/C produces X% with defect rate Y%"',
       ],
       formulaLatex: 'P(B_j \\mid A) = \\frac{P(A \\mid B_j)P(B_j)}{\\sum_{i=1}^k P(A \\mid B_i)P(B_i)}',
-      onExam3Sheet: false,
+      onExam3Sheet: true,
+      sheetLocation: 'Page 1 → Exam 1 → Top Right: Bayes’ rule & Theorem of total probability',
       variables: [
         { symbol: 'P(Bᵢ)', meaning: 'Prior probability of source/group i', howToFind: 'Percentage of total output from machine/group i.' },
         { symbol: 'P(A | Bᵢ)', meaning: 'Conditional rate inside group i', howToFind: 'Defect rate or test sensitivity for group i.' },
@@ -141,7 +145,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
         '"Probability that the average exceeds..."',
       ],
       formulaLatex: '\\text{Var}(aX + bY) = a^2\\text{Var}(X) + b^2\\text{Var}(Y) + 2ab\\,\\text{Cov}(X,Y), \\qquad Z = \\frac{\\bar{x} - \\mu}{\\sigma / \\sqrt{n}}',
-      onExam3Sheet: false,
+      onExam3Sheet: true,
+      sheetLocation: 'Page 2 → Exam 1 → Left: Linear Combinations / Right: Central Limit Theorem',
       variables: [
         { symbol: 'a, b', meaning: 'Constants multiplying X and Y', howToFind: 'Read coefficients directly (e.g., for 3X − 2Y, a = 3, b = −2).' },
         { symbol: 'σ / √n', meaning: 'Standard error of the sample mean x̄', howToFind: 'Divide population std dev σ by √n (NOT just σ!).' },
@@ -173,7 +178,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
         '"Proportion / percentage / out of n items" → USE z',
       ],
       formulaLatex: 't = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}} \\; (\\text{df}=n-1), \\qquad z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0(1-p_0)/n}}',
-      onExam3Sheet: false,
+      onExam3Sheet: true,
+      sheetLocation: 'Page 3 → Exam 2 → Top Left: Inference for μ (σ unknown) & Inference for p',
       variables: [
         { symbol: 'x̄', meaning: 'Sample mean', howToFind: 'Given in problem or compute ∑xᵢ / n.' },
         { symbol: 'μ₀ / p₀', meaning: 'Null hypothesis value', howToFind: 'The target/claim number in H₀.' },
@@ -205,7 +211,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
         '"Consistency / variability of a process"',
       ],
       formulaLatex: '\\left[\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2, \\, n-1}}, \\; \\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2, \\, n-1}}\\right]',
-      onExam3Sheet: false,
+      onExam3Sheet: true,
+      sheetLocation: 'Page 3 → Exam 2 → Middle Left: Inference for σ²',
       variables: [
         { symbol: '(n−1)s²', meaning: 'Numerator of both bounds', howToFind: 'Multiply (n−1) by sample variance s² (if s is given, square it first!).' },
         { symbol: 'χ²_{α/2, n−1}', meaning: 'LARGER right-tail critical value', howToFind: 'Goes under the LEFT (lower) bound!' },
@@ -239,7 +246,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
         '"Two independent groups, equal variances assumed" → POOLED t',
       ],
       formulaLatex: 't_{\\text{Welch}} = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{s_1^2/n_1 + s_2^2/n_2}}, \\quad \\nu = \\frac{(s_1^2/n_1 + s_2^2/n_2)^2}{\\frac{(s_1^2/n_1)^2}{n_1-1} + \\frac{(s_2^2/n_2)^2}{n_2-1}}',
-      onExam3Sheet: false,
+      onExam3Sheet: true,
+      sheetLocation: 'Page 3 → Exam 2 → Right: Inference for μ₁−μ₂ (σ₁²≠σ₂² unknown) & Dependent Samples',
       variables: [
         { symbol: 'x̄₁, x̄₂', meaning: 'Sample means of groups 1 and 2', howToFind: 'Given in problem.' },
         { symbol: 's₁², s₂²', meaning: 'Sample variances', howToFind: 'Square the given standard deviations s₁ and s₂.' },
@@ -269,7 +277,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
         '"Counts across categories match expected proportions (GOF)"',
       ],
       formulaLatex: '\\chi^2 = \\sum \\frac{(O_{ij} - E_{ij})^2}{E_{ij}}, \\quad E_{ij} = \\frac{(\\text{Row}_i\\text{ Total})(\\text{Col}_j\\text{ Total})}{N}',
-      onExam3Sheet: false,
+      onExam3Sheet: true,
+      sheetLocation: 'Page 3 → Exam 2 → Bottom Right: Test of Independence (χ²)',
       variables: [
         { symbol: 'Oᵢⱼ', meaning: 'Observed count in cell (i,j)', howToFind: 'Read directly from the table.' },
         { symbol: 'Eᵢⱼ', meaning: 'Expected count under H₀', howToFind: '(Row Total × Col Total) / Grand Total N. All Eᵢⱼ must be ≥ 5.' },
@@ -305,6 +314,7 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
       ],
       formulaLatex: 'b_1 = \\frac{S_{xy}}{S_{xx}}, \\quad b_0 = \\bar{y} - b_1\\bar{x}, \\quad s^2 = \\frac{\\text{SSE}}{n-2}, \\quad \\text{SE}(b_1) = \\frac{s}{\\sqrt{S_{xx}}}',
       onExam3Sheet: true,
+      sheetLocation: 'Page 4 → Exam 3 → Simple Linear Regression → Least-squares estimates & Slope inference',
       variables: [
         { symbol: 'S_xx', meaning: '∑(xᵢ − x̄)²', howToFind: '∑xᵢ² − (∑xᵢ)² / n' },
         { symbol: 'S_xy', meaning: '∑(xᵢ − x̄)(yᵢ − ȳ)', howToFind: '∑xᵢyᵢ − (∑xᵢ)(∑yᵢ) / n' },
@@ -341,6 +351,7 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
       ],
       formulaLatex: '\\text{CI: } \\hat{y}_0 \\pm t_{\\alpha/2, n-2}\\, s\\sqrt{\\frac{1}{n} + \\frac{(x_0-\\bar{x})^2}{S_{xx}}}, \\qquad \\text{PI: } \\hat{y}_0 \\pm t_{\\alpha/2, n-2}\\, s\\sqrt{1 + \\frac{1}{n} + \\frac{(x_0-\\bar{x})^2}{S_{xx}}}',
       onExam3Sheet: true,
+      sheetLocation: 'Page 4 → Exam 3 → Simple Linear Regression → Mean response at x₀ & Prediction interval',
       variables: [
         { symbol: 'ŷ₀', meaning: 'Point prediction at x₀', howToFind: 'Plug x₀ into fitted line: b₀ + b₁x₀.' },
         { symbol: 's', meaning: 'Residual standard error', howToFind: '√MSE = √[SSE / (n − 2)].' },
@@ -366,14 +377,15 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
       module: 5,
       title: 'MLR: Partial F-Test, R²_adj, & AIC',
       plainEnglishConcept: 'In Multiple Regression, you want to know if dropping q predictors hurts the model. Partial F checks if the error (SSE) jumps up enough to care when you drop them. AIC and R²_adj penalize you for adding junk variables that do not actually help.',
-      examTip: 'Partial F is NOT on the Exam 3 formula sheet! Memorize [(SSE_red − SSE_full)/q] / MSE_full. For AIC, SMALLER is better.',
+      examTip: 'Partial F IS on Page 4 (Full vs. reduced model)! Remember: q = df_red − df_full, and for AIC, SMALLER is better.',
       triggerWords: [
         '"Test if a subset of q predictors can be dropped" → PARTIAL F',
         '"Compare Full vs Reduced model"',
         '"Compare non-nested models" → AIC (smallest wins)',
       ],
       formulaLatex: 'F = \\frac{(SSE_{\\text{red}} - SSE_{\\text{full}}) / q}{MSE_{\\text{full}}} \\sim F_{q, \\, n-k-1}, \\qquad \\text{AIC} = n\\ln\\left(\\frac{SSE}{n}\\right) + 2(k+1)',
-      onExam3Sheet: false,
+      onExam3Sheet: true,
+      sheetLocation: 'Page 4 → Exam 3 → Multiple Linear Regression → Full vs. reduced model & Goodness of fit',
       variables: [
         { symbol: 'q', meaning: 'Number of dropped predictors', howToFind: 'k_full − k_reduced.' },
         { symbol: 'k', meaning: 'Total predictors in FULL model', howToFind: 'Count X variables in full model (excludes intercept).' },
@@ -407,6 +419,7 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
       ],
       formulaLatex: 'F = \\frac{MSTrt}{MSE} = \\frac{SSTrt / (t-1)}{SSE / (N-t)}, \\qquad \\bar{y}_{i\\bullet} - \\bar{y}_{j\\bullet} \\pm q_{1-\\alpha;\\, t,\\, N-t}\\sqrt{\\frac{MSE}{n}}',
       onExam3Sheet: false,
+      sheetLocation: '⚠️ NOT on Final Exam Formula Sheet — Memorize CRD F, Tukey q√(MSE/n), & unequal n!',
       variables: [
         { symbol: 't (or k)', meaning: 'Number of treatment groups', howToFind: 'Count the groups.' },
         { symbol: 'N', meaning: 'Total sample size across all groups', howToFind: 'Sum all group sizes (if equal, N = t·n).' },
@@ -440,6 +453,7 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
       ],
       formulaLatex: '\\text{df}_{\\text{Trt}} = t-1, \\quad \\text{df}_{\\text{Bl}} = b-1, \\quad \\text{df}_{\\text{Err}} = (b-1)(t-1), \\quad F_{\\text{Trt}} = \\frac{MSTrt}{MSE}, \\quad F_{\\text{Bl}} = \\frac{MSBlock}{MSE}',
       onExam3Sheet: false,
+      sheetLocation: '⚠️ NOT on Final Exam Formula Sheet — Memorize RCBD df (b−1)(t−1) & F_Trt / F_Block!',
       variables: [
         { symbol: 't', meaning: 'Number of treatments', howToFind: 'Count treatment levels.' },
         { symbol: 'b', meaning: 'Number of blocks', howToFind: 'Count blocking levels (labs, operators, subjects).' },
@@ -470,6 +484,7 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
       ],
       formulaLatex: '\\alpha_I = \\frac{\\alpha}{g}, \\qquad \\bar{y}_{i\\bullet} - \\bar{y}_{j\\bullet} \\pm t_{1-\\alpha/(2g),\\, N-t}\\sqrt{MSE\\left(\\frac{1}{n_i} + \\frac{1}{n_j}\\right)}',
       onExam3Sheet: false,
+      sheetLocation: '⚠️ NOT on Final Exam Formula Sheet — Memorize Bonferroni α_I = α/g & CI!',
       variables: [
         { symbol: 'g', meaning: 'Number of comparisons', howToFind: 'For all pairwise comparisons of t groups: g = t(t−1)/2.' },
         { symbol: 'α_I', meaning: 'Individual significance level', howToFind: 'Divide experimentwise α by g (e.g., 0.05 / 6).' },
