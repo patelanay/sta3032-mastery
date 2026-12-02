@@ -8,6 +8,8 @@ export interface ProblemArchetype {
   id: string;
   module: 1 | 2 | 3 | 4 | 5 | 6;
   title: string;
+  plainEnglishConcept?: string;
+  examTip?: string;
   triggerWords: string[]; // "If the problem says..."
   formulaLatex: string;
   onExam3Sheet: boolean;
@@ -294,6 +296,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
       id: 'pb-5-1',
       module: 5,
       title: 'Fit SLR Line (b₀, b₁), s², & Inference for β₁',
+      plainEnglishConcept: 'You are drawing the best straight line ŷ = b₀ + b₁x through a scatter of points so the vertical misses (residuals) are as small as possible. S_xx measures how spread out x is, S_xy measures how x and y move together, and s² is the average squared miss of your line.',
+      examTip: 'Always use df = n − 2 (not n − 1) because you estimated two numbers (b₀ and b₁). Never plug in an x outside the data range (extrapolation).',
       triggerWords: [
         '"Estimate least squares regression line ŷ = b₀ + b₁x"',
         '"Given ∑xᵢ, ∑yᵢ, ∑xᵢ², ∑yᵢ², ∑xᵢyᵢ or S_xx, S_xy, S_yy"',
@@ -329,6 +333,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
       id: 'pb-5-2',
       module: 5,
       title: 'Mean Response CI vs Individual Prediction Interval (PI)',
+      plainEnglishConcept: 'Predicting the AVERAGE of a group is much easier than predicting ONE single person or item. That is why the Prediction Interval (PI) has an extra "+ 1" inside the square root—it accounts for the random scatter of that one individual point around the line.',
+      examTip: 'Read the prompt for "average / mean" (use CI, no +1) vs "one individual / future / next" (use PI, has +1).',
       triggerWords: [
         '"Estimate the AVERAGE / MEAN y at x₀" → CI',
         '"Predict ONE INDIVIDUAL / FUTURE observation y₀ at x₀" → PI',
@@ -359,6 +365,8 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
       id: 'pb-5-3',
       module: 5,
       title: 'MLR: Partial F-Test, R²_adj, & AIC',
+      plainEnglishConcept: 'In Multiple Regression, you want to know if dropping q predictors hurts the model. Partial F checks if the error (SSE) jumps up enough to care when you drop them. AIC and R²_adj penalize you for adding junk variables that do not actually help.',
+      examTip: 'Partial F is NOT on the Exam 3 formula sheet! Memorize [(SSE_red − SSE_full)/q] / MSE_full. For AIC, SMALLER is better.',
       triggerWords: [
         '"Test if a subset of q predictors can be dropped" → PARTIAL F',
         '"Compare Full vs Reduced model"',

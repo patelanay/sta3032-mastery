@@ -82,6 +82,16 @@ export function ProblemApproachCard({ item }: { item: ProblemArchetype }) {
         {/* TAB 1: I DO (Teach Concept + Variables + Worked Example) */}
         {tab === 'ido' && (
           <div className="space-y-5">
+            {/* Plain English Concept */}
+            {item.plainEnglishConcept && (
+              <div className="rounded-xl bg-blue-950/25 border border-blue-800/40 p-3.5">
+                <p className="text-xs font-bold text-blue-300 uppercase tracking-wider mb-1">
+                  💡 What This Actually Means (Plain English)
+                </p>
+                <p className="text-xs text-gray-200 leading-relaxed">{item.plainEnglishConcept}</p>
+              </div>
+            )}
+
             {/* Trigger Words */}
             <div className="rounded-xl bg-amber-950/30 border border-amber-800/50 p-3.5">
               <p className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">
@@ -147,6 +157,12 @@ export function ProblemApproachCard({ item }: { item: ProblemArchetype }) {
                 ✓ {item.quickExample.finalAnswer}
               </p>
             </div>
+
+            {item.examTip && (
+              <div className="rounded-xl bg-rose-950/25 border border-rose-800/40 p-3.5 text-xs text-rose-200">
+                <strong className="text-rose-300">⚠️ Exam Tip / Trap:</strong> {item.examTip}
+              </div>
+            )}
 
             <button
               type="button"
