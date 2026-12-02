@@ -115,9 +115,23 @@ export function CourseRoadmap({ isProgressive }: CourseRoadmapProps) {
           const isLocked = isProgressive && idx > firstIncompleteIndex;
           const isCurrent = isProgressive && idx === firstIncompleteIndex;
           const meta = KIND_BADGES[step.kind];
+          const isNewDay = idx === 0 || step.day !== ROADMAP_STEPS[idx - 1].day;
 
           return (
-            <div key={step.id} className="relative group">
+            <div key={step.id} className="space-y-4">
+              {isNewDay && (
+                <div className="relative -ml-6 md:-ml-8 pl-6 md:pl-8 pt-2 pb-1">
+                  <div className="rounded-xl bg-gradient-to-r from-indigo-950/90 via-gray-900 to-gray-950 border border-indigo-700/60 px-4 py-2.5 flex items-center justify-between gap-2 shadow-md">
+                    <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-indigo-300">
+                      📅 {step.dayTitle}
+                    </span>
+                    <span className="text-[11px] font-mono text-gray-400">
+                      {step.day >= 5 && step.day <= 6 ? '🔄 REVIEW DAY' : step.day === 7 ? '✨ FINAL POLISH' : '⚡ CRAMMING'}
+                    </span>
+                  </div>
+                </div>
+              )}
+            <div className="relative group">
               {/* Timeline Node Icon Indicator */}
               <div 
                 className={cn(
@@ -210,6 +224,7 @@ export function CourseRoadmap({ isProgressive }: CourseRoadmapProps) {
                   )}
                 </div>
               </div>
+            </div>
             </div>
           );
         })}
