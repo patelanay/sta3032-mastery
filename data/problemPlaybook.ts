@@ -166,6 +166,137 @@ export const problemPlaybook: Record<number, ProblemArchetype[]> = {
         finalAnswer: '25 (Std Dev = 5)',
       },
     },
+    {
+      id: 'pb-2-3',
+      module: 2,
+      title: 'Counting (Permutations vs Combinations) & Set Probability',
+      plainEnglishConcept: 'When counting how many ways something can happen, ask one question: Does ORDER matter? If yes (passwords, 1st/2nd/3rd place), use Permutations nPr. If no (picking a committee or batch of parts), use Combinations nCr.',
+      examTip: 'Disjoint (mutually exclusive) events with P > 0 are NEVER independent! If A and B cannot happen together, knowing A happened tells you B did not.',
+      triggerWords: [
+        '"How many ways can r items be chosen / arranged?"',
+        '"Find P(A ∪ B), P(A ∩ B), or P(A | B)"',
+        '"Are A and B independent or mutually exclusive?"',
+      ],
+      formulaLatex: '{}_nP_r = \\frac{n!}{(n-r)!}, \\quad \\binom{n}{r} = \\frac{n!}{r!(n-r)!}, \\quad P(A\\cup B) = P(A)+P(B)-P(A\\cap B), \\quad P(B|A)=\\frac{P(A\\cap B)}{P(A)}',
+      onExam3Sheet: true,
+      sheetLocation: 'Page 1 → Exam 1 → Left: Set Operations, Counting & Probability',
+      variables: [
+        { symbol: 'n', meaning: 'Total number of items to choose from', howToFind: 'Total pool size.' },
+        { symbol: 'r', meaning: 'Number of items chosen / arranged', howToFind: 'Subset size.' },
+        { symbol: 'P(A ∩ B)', meaning: 'Probability BOTH A and B happen', howToFind: 'If independent: P(A)·P(B). If disjoint: 0.' },
+      ],
+      executionSteps: [
+        'Step 1: Order matters → nPr. Order does NOT matter → nCr.',
+        'Step 2: For P(A ∪ B), add P(A) + P(B) and subtract the overlap P(A ∩ B).',
+        'Step 3: To check independence, test if P(A ∩ B) == P(A)·P(B).',
+      ],
+      quickExample: {
+        prompt: 'A team of 3 engineers is chosen from 8. How many teams? If P(A)=0.4, P(B)=0.5, and A, B are independent, find P(A ∪ B).',
+        solutionSteps: [
+          'Order does not matter → C(8, 3) = 8! / (3! 5!) = (8×7×6)/(3×2×1) = 56 teams',
+          'Independent → P(A ∩ B) = 0.4 × 0.5 = 0.20',
+          'P(A ∪ B) = 0.4 + 0.5 − 0.20 = 0.70',
+        ],
+        finalAnswer: '56 teams; P(A ∪ B) = 0.70',
+      },
+    },
+    {
+      id: 'pb-2-4',
+      module: 2,
+      title: 'Discrete Distributions: Binomial, Poisson, Geometric, Hypergeometric',
+      plainEnglishConcept: 'Every discrete distribution is just a different counting story. Fixed n trials with replacement = Binomial. Trials until the FIRST success = Geometric. Counting events per hour/area = Poisson. Sampling WITHOUT replacement from a finite batch = Hypergeometric.',
+      examTip: 'Poisson is the ONLY one with E[X] = Var(X) = λ. Always check if the time/area interval changed (e.g., 2 per hour → λ = 6 for 3 hours).',
+      triggerWords: [
+        '"Out of n independent trials, probability of x successes" → Binomial',
+        '"Average rate λ per hour / mile / square inch" → Poisson',
+        '"Number of trials until the FIRST success" → Geometric',
+        '"Sampled WITHOUT replacement from N items" → Hypergeometric',
+      ],
+      formulaLatex: '\\text{Bin: } \\binom{n}{x}p^x(1-p)^{n-x}, \\quad \\text{Pois: } \\frac{e^{-\\lambda}\\lambda^x}{x!}, \\quad \\text{Geom: } p(1-p)^{x-1}',
+      onExam3Sheet: true,
+      sheetLocation: 'Page 2 → Exam 1 → Bottom Left: Common Distributions',
+      variables: [
+        { symbol: 'n, p', meaning: 'Number of trials & success probability', howToFind: 'Given in Binomial/Geometric.' },
+        { symbol: 'λ', meaning: 'Average number of events in the interval', howToFind: 'Scale rate × interval length (e.g., 3/hr × 2 hr = 6).' },
+      ],
+      executionSteps: [
+        'Step 1: Match the story to Binomial, Poisson, Geometric, or Hypergeometric.',
+        'Step 2: For "at least 1" (X ≥ 1), always use 1 − P(X = 0)!',
+        'Step 3: Plug into the matching PMF on Page 2.',
+      ],
+      quickExample: {
+        prompt: 'Flaws occur on a wire at λ = 2 per meter. Find the probability of at least 1 flaw in a 1.5-meter wire.',
+        solutionSteps: [
+          'Scale λ = 2 × 1.5 = 3 flaws',
+          'P(X ≥ 1) = 1 − P(X = 0) = 1 − (e⁻³ · 3⁰ / 0!) = 1 − e⁻³ = 1 − 0.0498 = 0.9502',
+        ],
+        finalAnswer: '0.9502 (95.0%)',
+      },
+    },
+    {
+      id: 'pb-2-5',
+      module: 2,
+      title: 'Continuous Distributions: Uniform, Exponential & Normal',
+      plainEnglishConcept: 'For continuous variables, probability is the AREA under the curve (so P(X = exact number) = 0). Exponential models wait times and is "memoryless"—having already waited s hours doesn\'t change the chance of waiting another t hours.',
+      examTip: 'For Exponential, check whether you are given the rate λ or the mean μ = 1/λ! If mean wait = 5 min, then λ = 1/5 = 0.2.',
+      triggerWords: [
+        '"Equally likely on [a, b]" → Uniform',
+        '"Time until failure / wait time with rate λ / memoryless" → Exponential',
+        '"Normally distributed N(μ, σ²)" → Standardize Z = (X − μ)/σ',
+      ],
+      formulaLatex: 'F_{\\text{Exp}}(x) = 1 - e^{-\\lambda x}, \\quad P(X > s+t \\mid X > s) = P(X > t) = e^{-\\lambda t}, \\quad Z = \\frac{X - \\mu}{\\sigma}',
+      onExam3Sheet: true,
+      sheetLocation: 'Page 2 → Exam 1 → Top Right: Uniform, Exponential, Normal',
+      variables: [
+        { symbol: 'λ', meaning: 'Exponential rate parameter', howToFind: 'If mean E[X] is given, λ = 1 / E[X].' },
+        { symbol: 'μ, σ', meaning: 'Normal mean and std dev', howToFind: 'If variance σ² is given, take √σ² for σ!' },
+      ],
+      executionSteps: [
+        'Step 1: Uniform: P(c ≤ X ≤ d) = (d − c) / (b − a).',
+        'Step 2: Exponential: P(X > x) = e^(−λx). If conditioned on X > s, reset the clock!',
+        'Step 3: Normal: Convert to Z = (X − μ)/σ and look up in Normal table.',
+      ],
+      quickExample: {
+        prompt: 'Component lifetime is Exp(λ = 0.05/hr). Given it survived 100 hrs, find P(survives another 20 hrs).',
+        solutionSteps: [
+          'By memoryless property: P(X > 120 | X > 100) = P(X > 20)',
+          'P(X > 20) = e^(−0.05 × 20) = e⁻¹ = 0.3679',
+        ],
+        finalAnswer: '0.3679 (36.8%)',
+      },
+    },
+    {
+      id: 'pb-2-6',
+      module: 2,
+      title: 'Joint, Marginal & Conditional PDFs/PMFs',
+      plainEnglishConcept: 'A joint PDF f(x,y) describes two variables at once. To get just X alone (the marginal), integrate out y. To check if X and Y are independent, see if f(x,y) = f_X(x)·f_Y(y) AND the bounds of x and y do NOT depend on each other.',
+      examTip: 'If the domain is triangular (like 0 < x < y < 1), X and Y are AUTOMATICALLY dependent—you don\'t even need to integrate to know they fail independence!',
+      triggerWords: [
+        '"Given joint pdf f(x, y), find marginal f_X(x)"',
+        '"Find conditional density f(y | X = x)"',
+        '"Are X and Y independent?"',
+      ],
+      formulaLatex: 'f_X(x) = \\int_{-\\infty}^{\\infty} f(x,y)\\,dy, \\qquad f(y \\mid X=x) = \\frac{f(x,y)}{f_X(x)}',
+      onExam3Sheet: true,
+      sheetLocation: 'Page 1 → Exam 1 → Bottom Right: Random Variables (Joint, Marginal, Conditional)',
+      variables: [
+        { symbol: 'f(x, y)', meaning: 'Joint density/mass function', howToFind: 'Given in problem (must integrate/sum to 1).' },
+        { symbol: 'f_X(x)', meaning: 'Marginal density of X alone', howToFind: 'Integrate f(x,y) over all valid y.' },
+      ],
+      executionSteps: [
+        'Step 1: Find constant c (if unknown) by setting ∬ f(x,y) dx dy = 1.',
+        'Step 2: Marginal f_X(x): integrate out y using the exact y-bounds.',
+        'Step 3: Conditional f(y | x) = f(x,y) / f_X(x).',
+      ],
+      quickExample: {
+        prompt: 'f(x, y) = 2 for 0 < x < y < 1. Are X and Y independent?',
+        solutionSteps: [
+          'The upper bound of x depends on y (x < y), so the support is triangular, not rectangular.',
+          'Therefore, X and Y are NOT independent.',
+        ],
+        finalAnswer: 'No, dependent (non-rectangular support 0 < x < y < 1).',
+      },
+    },
   ],
   3: [
     {
