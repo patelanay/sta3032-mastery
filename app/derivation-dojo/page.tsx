@@ -36,9 +36,21 @@ const DIFFICULTY: Record<number, { label: string; color: string }> = {
   8: { label: 'Hard', color: 'bg-orange-700 text-orange-100' },
 };
 
-const GAME_PLANS: Record<number, { goal: string; moves: string[] }> = {
+const GAME_PLANS: Record<
+  number,
+  {
+    goal: string;
+    sheetLocation: string;
+    examExample: string;
+    howToThink: string;
+    moves: string[];
+  }
+> = {
   1: {
     goal: 'Show that the slope formula b₁ hits the true slope β₁ on average, find its variance, and show it is independent of Ȳ.',
+    sheetLocation: 'Page 4 → Exam 3 → Simple Linear Regression → Least-squares estimates (b₁) & Page 2 → Linear Combinations (Var(aX+bY))',
+    examExample: 'PF1 Q7 / PF3 Q5: "Consider Yᵢ = β₀ + β₁xᵢ + εᵢ. Express β̂₁ as ∑ kᵢYᵢ. Show E[β̂₁] = β₁, derive Var(β̂₁) = σ²/SS_xx, and prove Cov(Ȳ, β̂₁) = 0."',
+    howToThink: 'Start by looking at b₁ on Page 4. Notice Ȳ is inside ∑(xᵢ−x̄)(Yᵢ−Ȳ). Since ∑(xᵢ−x̄) = 0, multiplying it by Ȳ gives 0, so you can drop Ȳ! That turns b₁ into a weighted sum ∑ kᵢYᵢ, which lets you use E[∑ kᵢYᵢ] = ∑ kᵢE[Yᵢ] and Var(∑ kᵢYᵢ) = ∑ kᵢ²Var(Yᵢ) from Page 2.',
     moves: [
       'Move 1: Rewrite b₁ = ∑ kᵢ Yᵢ where kᵢ = (xᵢ − x̄)/S_xx (drop Ȳ using ∑(xᵢ−x̄)=0).',
       'Move 2: Take E[b₁] using E[Yᵢ] = β₀ + β₁xᵢ; β₀ vanishes because ∑kᵢ = 0.',
@@ -47,6 +59,9 @@ const GAME_PLANS: Record<number, { goal: string; moves: string[] }> = {
   },
   2: {
     goal: 'Connect correlation r to slope b₁, and show that R² in simple regression is literally just r².',
+    sheetLocation: 'Page 4 → Exam 3 → Least-squares estimates (b₁) & Goodness of fit (R² = SSR/SST) & Page 2 → Correlation ρ_XY',
+    examExample: 'PF2 Q5: "Show that in simple linear regression, β̂₁ = r(s_y/s_x), SSR = β̂₁² SS_xx, and R² = r²."',
+    howToThink: 'Write down b₁ = S_xy / S_xx and r = S_xy / √(S_xx S_yy). Notice both have S_xy on top! Solve r for S_xy = r√(S_xx S_yy) and plug it into b₁. Then cancel √S_xx to get √(S_yy/S_xx), which is s_y/s_x.',
     moves: [
       'Move 1: Write r = S_xy / √(S_xx S_yy) and divide top/bottom by (n−1) to get s_x and s_y.',
       'Move 2: Substitute S_xy = b₁ S_xx into SSR = b₁ S_xy to get SSR = b₁² S_xx.',
@@ -55,6 +70,9 @@ const GAME_PLANS: Record<number, { goal: string; moves: string[] }> = {
   },
   3: {
     goal: 'Prove Total Variation = Explained + Unexplained (SST = SSR + SSE) from scratch.',
+    sheetLocation: 'Page 4 → Exam 3 → Multiple Linear Regression → Sums of squares (SST = SSR + SSE)',
+    examExample: 'PF2 Q6: "Prove the ANOVA identity ∑(yᵢ − ȳ)² = ∑(ŷᵢ − ȳ)² + ∑(yᵢ − ŷᵢ)²."',
+    howToThink: 'Whenever you need to split (A − C) into (A − B) + (B − C), add and subtract B inside! Here, add and subtract ŷᵢ inside (yᵢ − ȳ)². Square it like (a + b)² = a² + b² + 2ab, then show the 2ab cross-term equals 0.',
     moves: [
       'Move 1: Inside (yᵢ − ȳ)², add and subtract ŷᵢ: [(yᵢ − ŷᵢ) + (ŷᵢ − ȳ)]².',
       'Move 2: Expand (a + b)² = a² + b² + 2ab and sum all i = 1..n.',
@@ -63,6 +81,9 @@ const GAME_PLANS: Record<number, { goal: string; moves: string[] }> = {
   },
   4: {
     goal: 'Show what happens to the regression line when you shift or rescale x (like °C to °F) or y.',
+    sheetLocation: 'Page 4 → Exam 3 → Simple Linear Regression → ŷ = b₀ + b₁x',
+    examExample: 'PF1 Q5: "A regression relates daily energy use Y to temperature in Celsius C: ŷ = 120 − 2.5C. Rewrite the fitted line in terms of Fahrenheit F = 1.8C + 32. Find the new intercept and slope."',
+    howToThink: 'This is pure algebra—no calculus or sums needed! Just solve the conversion equation for the OLD variable (C = (F − 32)/1.8), plug it straight into ŷ = b₀ + b₁C, and simplify.',
     moves: [
       'Move 1: Write the new variable in terms of the old one (e.g., F = 1.8C + 32).',
       'Move 2: Solve for the old variable (C = (F − 32)/1.8) and plug it into ŷ = b₀ + b₁C.',
@@ -71,6 +92,9 @@ const GAME_PLANS: Record<number, { goal: string; moves: string[] }> = {
   },
   5: {
     goal: 'Show that in Simple Linear Regression, testing the slope (t-test) is identical to the ANOVA F-test (F = t²).',
+    sheetLocation: 'Page 4 → Exam 3 → Slope inference (t) & Overall regression test (F = MSR/MSE)',
+    examExample: 'PF2 Q5(c): "Prove that in simple linear regression, the ANOVA F-statistic equals the square of the slope t-statistic: F = t²."',
+    howToThink: 'Start with F = MSR / MSE from Page 4. Since SLR has k = 1 predictor, MSR = SSR / 1 = SSR. Replace SSR with b₁² S_xx, and replace MSE with s². You will immediately see [b₁ / (s / √S_xx)]², which is t²!',
     moves: [
       'Move 1: Write F = MSR / MSE = SSR / s² (since df_Reg = 1).',
       'Move 2: Replace SSR with b₁² S_xx.',
@@ -79,6 +103,9 @@ const GAME_PLANS: Record<number, { goal: string; moves: string[] }> = {
   },
   6: {
     goal: 'Prove that adding a single predictor (q = 1) makes the Partial F-test equal to that predictor’s t².',
+    sheetLocation: 'Page 4 → Exam 3 → Multiple Linear Regression → Full vs. reduced model',
+    examExample: 'PF2 Q7 / PF3 Q7: "A reduced model has k predictors; a full model adds 1 predictor. Show that the Partial F-test statistic equals t² for that added predictor."',
+    howToThink: 'Look at the Partial F formula on Page 4 with ν₁ = df_red − df_full = 1. That simplifies Partial F to (SSE_red − SSE_full) / MSE_full, which is the extra variance explained by that 1 variable divided by MSE_full.',
     moves: [
       'Move 1: Write Partial F = (SSE_red − SSE_full) / MSE_full (since q = 1).',
       'Move 2: Use the fact that dropping 1 variable increases SSE by b_j² / SE(b_j)² × MSE_full.',
@@ -87,6 +114,9 @@ const GAME_PLANS: Record<number, { goal: string; moves: string[] }> = {
   },
   7: {
     goal: 'Derive E[X] and Var(X) or a probability distribution property from its PMF/PDF.',
+    sheetLocation: 'Page 1 → Expected value E[g(X)] & Page 2 → Variance & Common Distributions',
+    examExample: 'PF1 Q4 / PF3 Q4: "Let Y₁ ~ Pois(μ₁) and Y₂ ~ Pois(μ₂) be independent. Derive E[Y₁ + Y₂] and Var(Y₁ + Y₂), or show the memoryless property of Exponential."',
+    howToThink: 'Check Page 2 for the distribution’s PMF/PDF, E[X], and Var(X). If it’s a sum of independent RVs, use E(aX+bY) and Var(aX+bY) from Page 2. If it’s a single RV, plug f(x) into E[X] = ∑ x·f(x) or ∫ x·f(x) dx from Page 1.',
     moves: [
       'Move 1: Write the definition E[X] = ∑ x·f(x) (discrete) or ∫ x·f(x) dx (continuous).',
       'Move 2: Factor out constants or use integration by parts / known series.',
@@ -95,10 +125,13 @@ const GAME_PLANS: Record<number, { goal: string; moves: string[] }> = {
   },
   8: {
     goal: 'Show why the Welch / Pooled / Paired t-test formula works from the variance of differences.',
+    sheetLocation: 'Page 2 → Linear Combinations Var(aX+bY) & Page 3 → Exam 2 → Inference for μ₁ − μ₂',
+    examExample: 'PF1 Q6: "Suppose X is a before-treatment measurement and Y is after-treatment. Explain why Var(X − Y) = Var(X) + Var(Y) − 2Cov(X, Y) makes the paired t-test more powerful."',
+    howToThink: 'Start with Var(X − Y) = Var(X) + Var(Y) − 2Cov(X, Y) from Page 2 (with a=1, b=−1). If X and Y are positively correlated (same subject), Cov(X,Y) > 0, which SUBTRACTS variance and makes SE smaller!',
     moves: [
       'Move 1: Write the difference X̄₁ − X̄₂ (or D̄ for paired).',
-      'Move 2: Take Var(X̄₁ − X̄₂) = Var(X̄₁) + Var(X̄₂) = σ₁²/n₁ + σ₂²/n₂ (independence).',
-      'Move 3: Take √Var to get the Standard Error in the denominator of t.',
+      'Move 2: Take Var(X − Y) = Var(X) + Var(Y) − 2Cov(X, Y).',
+      'Move 3: Show that positive Cov(X,Y) shrinks the standard error, boosting power.',
     ],
   },
 };
@@ -366,13 +399,22 @@ function ProofTrainer({ proof, onClose }: { proof: DerivationProof; onClose: () 
           <button onClick={onClose} className="text-gray-500 hover:text-gray-300 text-xl ml-4 shrink-0">✕</button>
         </div>
 
-        {/* Plain-English Game Plan */}
+        {/* Plain-English Game Plan + Exam Example + Formula Sheet */}
         {GAME_PLANS[proof.pattern] && (
-          <div className="mx-6 mt-4 p-4 rounded-xl bg-blue-950/30 border border-blue-800/50 space-y-2 text-xs">
+          <div className="mx-6 mt-4 p-4 rounded-xl bg-blue-950/30 border border-blue-800/50 space-y-2.5 text-xs">
             <p className="font-bold text-blue-300 uppercase tracking-wider">
               🎯 Plain-English Game Plan (How to Replicate This Proof)
             </p>
             <p className="text-gray-200">{GAME_PLANS[proof.pattern].goal}</p>
+            <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-800/40 text-emerald-200">
+              <strong className="text-emerald-400">📍 Formula Sheet:</strong> {GAME_PLANS[proof.pattern].sheetLocation}
+            </div>
+            <div className="p-2.5 rounded-lg bg-amber-950/25 border border-amber-800/40 text-amber-200">
+              <strong className="text-amber-400">📝 How It Shows Up on the Exam:</strong> {GAME_PLANS[proof.pattern].examExample}
+            </div>
+            <div className="p-2.5 rounded-lg bg-gray-950/70 border border-gray-800 text-gray-300">
+              <strong className="text-indigo-300">🧠 How to Think Through It:</strong> {GAME_PLANS[proof.pattern].howToThink}
+            </div>
             <ul className="space-y-1 text-gray-300 pl-2 border-l-2 border-blue-500/50">
               {GAME_PLANS[proof.pattern].moves.map((mv, i) => (
                 <li key={i}>{mv}</li>
