@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
+import Link from 'next/link';
 import {
   DndContext,
   closestCenter,
@@ -506,27 +507,38 @@ export default function DerivationDojoPage() {
         {derivations.map(proof => {
           const diff = DIFFICULTY[proof.pattern] ?? { label: 'Medium', color: 'bg-yellow-700 text-yellow-100' };
           return (
-            <button
+            <div
               key={proof.id}
-              onClick={() => setActiveProof(proof)}
-              className="text-left p-5 bg-gray-800/60 border border-gray-700 hover:border-purple-600/60 hover:bg-gray-800 rounded-2xl transition-all group"
+              className="text-left p-5 bg-gray-800/60 border border-gray-700 hover:border-purple-600/60 rounded-2xl transition-all flex flex-col justify-between gap-4"
             >
-              <div className="flex items-start justify-between mb-3">
-                <span className="w-9 h-9 bg-purple-800/60 group-hover:bg-purple-700/60 rounded-lg text-purple-200 font-bold text-lg flex items-center justify-center transition-colors">
-                  {proof.pattern}
-                </span>
-                <span className={cn('text-xs px-2 py-0.5 rounded-full font-medium', diff.color)}>
-                  {diff.label}
-                </span>
+              <div>
+                <div className="flex items-start justify-between mb-3">
+                  <span className="w-9 h-9 bg-purple-800/60 rounded-lg text-purple-200 font-bold text-lg flex items-center justify-center">
+                    {proof.pattern}
+                  </span>
+                  <span className={cn('text-xs px-2 py-0.5 rounded-full font-medium', diff.color)}>
+                    {diff.label}
+                  </span>
+                </div>
+                <h3 className="font-semibold text-white mb-1">{proof.title}</h3>
+                <p className="text-sm text-gray-400 leading-relaxed">{proof.description}</p>
               </div>
-              <h3 className="font-semibold text-white mb-1">{proof.title}</h3>
-              <p className="text-sm text-gray-400 leading-relaxed">{proof.description}</p>
-              <div className="mt-3 flex items-center gap-1 text-xs text-gray-500">
-                <span>{proof.steps.length} steps</span>
-                <span>·</span>
-                <span className="text-purple-400 group-hover:text-purple-300">Open Proof Trainer →</span>
+
+              <div className="flex items-center gap-2 pt-2 border-t border-gray-700/60">
+                <Link
+                  href={`/derivation-dojo/${proof.id}`}
+                  className="flex-1 text-center py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors"
+                >
+                  📖 Read Full Lesson
+                </Link>
+                <button
+                  onClick={() => setActiveProof(proof)}
+                  className="flex-1 py-2 px-3 rounded-xl bg-gray-900 hover:bg-gray-700 text-purple-300 border border-purple-700/60 text-xs font-bold transition-colors"
+                >
+                  🎯 Practice ({proof.steps.length} steps)
+                </button>
               </div>
-            </button>
+            </div>
           );
         })}
       </div>
