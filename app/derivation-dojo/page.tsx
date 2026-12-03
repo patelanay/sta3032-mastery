@@ -345,6 +345,38 @@ export default function DerivationDojoPage() {
         </div>
       </div>
 
+      {/* Proof Prep Bridge: 4 Algebra Tricks */}
+      <div className="rounded-2xl border border-indigo-800/50 bg-indigo-950/20 p-5 space-y-3">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <h2 className="text-base font-bold text-indigo-300">
+            🧰 Proof Prep: The 4 Algebra Tricks Used in Every Q4–Q7 Proof
+          </h2>
+          <span className="text-[11px] font-mono text-indigo-400">Read this first before ordering steps!</span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div className="rounded-xl bg-gray-950/70 border border-gray-800 p-3 space-y-1">
+            <p className="font-bold text-white">Trick 1: Deviations from the mean sum to 0</p>
+            <p className="font-mono text-indigo-300">∑(xᵢ − x̄) = 0  and  ∑(yᵢ − ŷᵢ) = 0</p>
+            <p className="text-gray-400">Whenever you see a constant times (xᵢ − x̄) inside a sum, that entire term vanishes to 0!</p>
+          </div>
+          <div className="rounded-xl bg-gray-950/70 border border-gray-800 p-3 space-y-1">
+            <p className="font-bold text-white">Trick 2: Drop ȳ inside S_xy</p>
+            <p className="font-mono text-indigo-300">∑(xᵢ − x̄)(yᵢ − ȳ) = ∑(xᵢ − x̄)yᵢ</p>
+            <p className="text-gray-400">Because ȳ∑(xᵢ − x̄) = 0 (Trick 1), you can drop ȳ to make b₁ a linear combination of Yᵢ!</p>
+          </div>
+          <div className="rounded-xl bg-gray-950/70 border border-gray-800 p-3 space-y-1">
+            <p className="font-bold text-white">Trick 3: Add &amp; subtract ŷᵢ (SST = SSR + SSE)</p>
+            <p className="font-mono text-indigo-300">yᵢ − ȳ = (yᵢ − ŷᵢ) + (ŷᵢ − ȳ)</p>
+            <p className="text-gray-400">Square both sides and sum: the cross-term 2∑(yᵢ − ŷᵢ)(ŷᵢ − ȳ) equals 0!</p>
+          </div>
+          <div className="rounded-xl bg-gray-950/70 border border-gray-800 p-3 space-y-1">
+            <p className="font-bold text-white">Trick 4: Variance of b₁ uses independence</p>
+            <p className="font-mono text-indigo-300">Var(∑ cᵢYᵢ) = ∑ cᵢ² Var(Yᵢ) = σ² ∑ cᵢ²</p>
+            <p className="text-gray-400">With cᵢ = (xᵢ − x̄)/S_xx, ∑ cᵢ² = S_xx / S_xx² = 1 / S_xx, giving Var(b₁) = σ² / S_xx.</p>
+          </div>
+        </div>
+      </div>
+
       {/* Proof grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {derivations.map(proof => {

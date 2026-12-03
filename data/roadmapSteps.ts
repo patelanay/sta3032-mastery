@@ -51,12 +51,24 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
     href: '/module-explorer/5#checkpoint',
   },
 
-  // ── DAY 2: EXAM 3 (Q4-Q7 PROOFS) + EXAM 1 (MODS 2 & 1) ──
+  // ── DAY 2: PROOF PREP -> Q4-Q7 PROOFS -> EXAM 1 (MODS 2 & 1) ──
   {
-    id: 'd2-q4-q7-proofs',
+    id: 'd2-proof-prep',
     stepNum: 4,
     day: 2,
-    dayTitle: 'Day 2 — Exam 3 Q4–Q7 Proofs & Exam 1 (Prob & Stats)',
+    dayTitle: 'Day 2 — Proof Prep, Q4–Q7 Proofs & Exam 1 (Prob & Stats)',
+    module: 5,
+    kind: 'module-topics',
+    title: 'Proof Prep: The 4 Algebra Tricks for Q4–Q7',
+    shortDesc: 'Learn ∑(xᵢ−x̄)=0, dropping ȳ in S_xy, add/subtract ŷᵢ, and Var(∑cᵢYᵢ) BEFORE doing the proofs.',
+    estimatedMinutes: 20,
+    href: '/derivation-dojo',
+  },
+  {
+    id: 'd2-q4-q7-proofs',
+    stepNum: 5,
+    day: 2,
+    dayTitle: 'Day 2 — Proof Prep, Q4–Q7 Proofs & Exam 1 (Prob & Stats)',
     module: 5,
     kind: 'walkthrough',
     title: 'Exam 3 Q4–Q7 Long Proof Walkthroughs (Derivation Dojo)',
