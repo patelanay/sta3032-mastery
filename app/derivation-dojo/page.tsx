@@ -36,6 +36,73 @@ const DIFFICULTY: Record<number, { label: string; color: string }> = {
   8: { label: 'Hard', color: 'bg-orange-700 text-orange-100' },
 };
 
+const GAME_PLANS: Record<number, { goal: string; moves: string[] }> = {
+  1: {
+    goal: 'Show that the slope formula b₁ hits the true slope β₁ on average, find its variance, and show it is independent of Ȳ.',
+    moves: [
+      'Move 1: Rewrite b₁ = ∑ kᵢ Yᵢ where kᵢ = (xᵢ − x̄)/S_xx (drop Ȳ using ∑(xᵢ−x̄)=0).',
+      'Move 2: Take E[b₁] using E[Yᵢ] = β₀ + β₁xᵢ; β₀ vanishes because ∑kᵢ = 0.',
+      'Move 3: Take Var(b₁) = σ²∑kᵢ² = σ²/S_xx, and Cov(Ȳ, b₁) = (σ²/n)∑kᵢ = 0.',
+    ],
+  },
+  2: {
+    goal: 'Connect correlation r to slope b₁, and show that R² in simple regression is literally just r².',
+    moves: [
+      'Move 1: Write r = S_xy / √(S_xx S_yy) and divide top/bottom by (n−1) to get s_x and s_y.',
+      'Move 2: Substitute S_xy = b₁ S_xx into SSR = b₁ S_xy to get SSR = b₁² S_xx.',
+      'Move 3: Divide SSR by S_yy and simplify to get r².',
+    ],
+  },
+  3: {
+    goal: 'Prove Total Variation = Explained + Unexplained (SST = SSR + SSE) from scratch.',
+    moves: [
+      'Move 1: Inside (yᵢ − ȳ)², add and subtract ŷᵢ: [(yᵢ − ŷᵢ) + (ŷᵢ − ȳ)]².',
+      'Move 2: Expand (a + b)² = a² + b² + 2ab and sum all i = 1..n.',
+      'Move 3: Show the cross-term 2∑(yᵢ − ŷᵢ)(ŷᵢ − ȳ) = 0 using ∑eᵢ = 0 and ∑eᵢxᵢ = 0.',
+    ],
+  },
+  4: {
+    goal: 'Show what happens to the regression line when you shift or rescale x (like °C to °F) or y.',
+    moves: [
+      'Move 1: Write the new variable in terms of the old one (e.g., F = 1.8C + 32).',
+      'Move 2: Solve for the old variable (C = (F − 32)/1.8) and plug it into ŷ = b₀ + b₁C.',
+      'Move 3: Collect the constant terms for the new intercept and the x-coefficient for the new slope.',
+    ],
+  },
+  5: {
+    goal: 'Show that in Simple Linear Regression, testing the slope (t-test) is identical to the ANOVA F-test (F = t²).',
+    moves: [
+      'Move 1: Write F = MSR / MSE = SSR / s² (since df_Reg = 1).',
+      'Move 2: Replace SSR with b₁² S_xx.',
+      'Move 3: Notice b₁² S_xx / s² = [b₁ / (s / √S_xx)]² = t²!',
+    ],
+  },
+  6: {
+    goal: 'Prove that adding a single predictor (q = 1) makes the Partial F-test equal to that predictor’s t².',
+    moves: [
+      'Move 1: Write Partial F = (SSE_red − SSE_full) / MSE_full (since q = 1).',
+      'Move 2: Use the fact that dropping 1 variable increases SSE by b_j² / SE(b_j)² × MSE_full.',
+      'Move 3: Cancel MSE_full to leave [b_j / SE(b_j)]² = t_j².',
+    ],
+  },
+  7: {
+    goal: 'Derive E[X] and Var(X) or a probability distribution property from its PMF/PDF.',
+    moves: [
+      'Move 1: Write the definition E[X] = ∑ x·f(x) (discrete) or ∫ x·f(x) dx (continuous).',
+      'Move 2: Factor out constants or use integration by parts / known series.',
+      'Move 3: Use Var(X) = E[X²] − (E[X])².',
+    ],
+  },
+  8: {
+    goal: 'Show why the Welch / Pooled / Paired t-test formula works from the variance of differences.',
+    moves: [
+      'Move 1: Write the difference X̄₁ − X̄₂ (or D̄ for paired).',
+      'Move 2: Take Var(X̄₁ − X̄₂) = Var(X̄₁) + Var(X̄₂) = σ₁²/n₁ + σ₂²/n₂ (independence).',
+      'Move 3: Take √Var to get the Standard Error in the denominator of t.',
+    ],
+  },
+};
+
 // ───────── Sortable Step ─────────
 function SortableStep({
   step,
@@ -298,6 +365,21 @@ function ProofTrainer({ proof, onClose }: { proof: DerivationProof; onClose: () 
           </div>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-300 text-xl ml-4 shrink-0">✕</button>
         </div>
+
+        {/* Plain-English Game Plan */}
+        {GAME_PLANS[proof.pattern] && (
+          <div className="mx-6 mt-4 p-4 rounded-xl bg-blue-950/30 border border-blue-800/50 space-y-2 text-xs">
+            <p className="font-bold text-blue-300 uppercase tracking-wider">
+              🎯 Plain-English Game Plan (How to Replicate This Proof)
+            </p>
+            <p className="text-gray-200">{GAME_PLANS[proof.pattern].goal}</p>
+            <ul className="space-y-1 text-gray-300 pl-2 border-l-2 border-blue-500/50">
+              {GAME_PLANS[proof.pattern].moves.map((mv, i) => (
+                <li key={i}>{mv}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Mode tabs */}
         <div className="px-6 py-3 border-b border-gray-800 flex gap-1">
